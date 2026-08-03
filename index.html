@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Solutions | Grow Your Business Smarter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C3CE1;
+            --primary-dark: #5A2CC0;
+            --accent: #00D4AA;
+            --dark: #0F172A;
+            --gray: #64748B;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, #9B6DFF 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 5%;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.06);
+            padding: 0.8rem 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 900; color: white;
+            text-decoration: none;
+        }
+
+        nav.scrolled .logo { color: var(--primary); }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            font-weight: 500; font-size: 0.95rem; transition: color 0.3s;
+        }
+
+        nav.scrolled .nav-links a { color: var(--dark); }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-btn {
+            background: var(--accent) !important; color: var(--dark) !important;
+            padding: 0.6rem 1.5rem; border-radius: 50px;
+            font-weight: 700 !important;
+        }
+
+        .nav-btn:hover { background: #00C49A !important; transform: translateY(-2px); }
+
+        .menu-toggle {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px; height: 2px; background: white; transition: all 0.3s;
+        }
+
+        nav.scrolled .menu-toggle span { background: var(--dark); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: var(--dark);
+            position: relative; overflow: hidden;
+            display: flex; align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: var(--gradient);
+            opacity: 0.9;
+        }
+
+        .hero-pattern {
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle at 20% 50%, rgba(0,212,170,0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 20%, rgba(155,109,255,0.2) 0%, transparent 40%);
+        }
+
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 1200px; margin: 0 auto; padding: 8rem 5% 4rem;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white; line-height: 1.15; margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 em {
+            font-style: italic; color: var(--accent);
+        }
+
+        .hero-text p {
+            color: rgba(255,255,255,0.75); font-size: 1.15rem;
+            line-height: 1.7; margin-bottom: 2.5rem; max-width: 500px;
+        }
+
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 50px; font-size: 1rem;
+            font-weight: 600; text-decoration: none; transition: all 0.3s;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            cursor: pointer; border: none; letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--accent); color: var(--dark);
+            box-shadow: 0 4px 20px rgba(0,212,170,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,212,170,0.5);
+        }
+
+        .btn-outline {
+            background: transparent; color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent); color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-purple {
+            background: var(--primary); color: white;
+            box-shadow: 0 4px 20px rgba(108,60,225,0.3);
+        }
+
+        .btn-purple:hover {
+            background: var(--primary-dark); transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px; padding: 2.5rem;
+            width: 100%; max-width: 420px;
+        }
+
+        .hero-card h3 {
+            color: white; font-size: 1.2rem; margin-bottom: 1.5rem;
+        }
+
+        .stat-row {
+            display: flex; justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-row:last-child { border-bottom: none; }
+
+        .stat-label { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+        .stat-value { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+        /* LOGOS */
+        .logos-section {
+            padding: 3rem 5%;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .logos-label {
+            color: var(--gray); font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .logos-row {
+            display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+            align-items: center; opacity: 0.4;
+        }
+
+        .logo-item { font-size: 1.5rem; font-weight: 700; color: var(--dark); }
+
+        /* BENEFITS */
+        .benefits { padding: 6rem 5%; background: var(--white); }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+
+        .section-tag {
+            color: var(--primary); font-weight: 600; font-size: 0.85rem;
+            letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray); font-size: 1.1rem; max-width: 600px;
+            margin: 0 auto; line-height: 1.7;
+        }
+
+        .benefits-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+
+        .benefit-card {
+            padding: 2.5rem 2rem; border-radius: 20px;
+            background: var(--light); transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(108,60,225,0.1);
+        }
+
+        .benefit-icon {
+            width: 60px; height: 60px; border-radius: 16px;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.5rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.2rem; margin-bottom: 0.8rem;
+        }
+
+        .benefit-card p {
+            color: var(--gray); font-size: 0.95rem; line-height: 1.6;
+        }
+
+        /* HOW IT WORKS */
+        .how-it-works {
+            padding: 6rem 5%;
+            background: var(--dark);
+            color: white;
+        }
+
+        .steps-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; max-width: 1000px; margin: 0 auto;
+        }
+
+        .step-card {
+            text-align: center; padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem; font-weight: 900;
+            color: rgba(0,212,170,0.2);
+            line-height: 1; margin-bottom: 1rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.2rem; margin-bottom: 0.8rem;
+        }
+
+        .step-card p {
+            color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.6;
+        }
+
+        /* PRICING */
+        .pricing { padding: 6rem 5%; background: var(--light); }
+
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; max-width: 1000px; margin: 0 auto;
+        }
+
+        .price-card {
+            background: white; border-radius: 24px; padding: 3rem 2.5rem;
+            text-align: center; transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .price-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .price-card.featured {
+            border-color: var(--primary);
+            background: var(--dark);
+            color: white;
+        }
+
+        .price-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: var(--accent); color: var(--dark);
+            padding: 0.4rem 1.5rem; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700;
+        }
+
+        .price-name {
+            font-size: 1.1rem; font-weight: 600;
+            margin-bottom: 0.5rem; color: var(--gray);
+        }
+
+        .price-card.featured .price-name { color: rgba(255,255,255,0.6); }
+
+        .price-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-amount small {
+            font-size: 1rem; font-weight: 400; color: var(--gray);
+        }
+
+        .price-card.featured .price-amount small { color: rgba(255,255,255,0.5); }
+
+        .price-desc {
+            color: var(--gray); font-size: 0.9rem; margin-bottom: 2rem;
+        }
+
+        .price-card.featured .price-desc { color: rgba(255,255,255,0.5); }
+
+        .price-features {
+            list-style: none; text-align: left; margin-bottom: 2rem;
+        }
+
+        .price-features li {
+            padding: 0.6rem 0; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+
+        .price-features li::before {
+            content: '✓'; color: var(--accent); font-weight: 700;
+        }
+
+        .price-card .btn { width: 100%; justify-content: center; }
+
+        /* TESTIMONIALS */
+        .testimonials { padding: 6rem 5%; background: var(--white); }
+
+        .testimonial-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--light); padding: 2rem;
+            border-radius: 16px; transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-stars {
+            color: #FFC107; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px;
+        }
+
+        .testimonial-card blockquote {
+            color: var(--dark); font-size: 1rem;
+            line-height: 1.7; margin-bottom: 1.5rem; font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex; align-items: center; gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: var(--gradient); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.1rem;
+        }
+
+        .testimonial-name { font-weight: 600; font-size: 0.95rem; }
+
+        .testimonial-role { color: var(--gray); font-size: 0.8rem; }
+
+        /* FAQ */
+        .faq { padding: 6rem 5%; background: var(--light); }
+
+        .faq-list {
+            max-width: 750px; margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white; border-radius: 16px;
+            margin-bottom: 1rem; overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .faq-question {
+            width: 100%; padding: 1.5rem 2rem;
+            background: none; border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem; font-weight: 600;
+            color: var(--dark); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            text-align: left;
+        }
+
+        .faq-question:hover { color: var(--primary); }
+
+        .faq-arrow {
+            font-size: 1.2rem; transition: transform 0.3s;
+            color: var(--primary);
+        }
+
+        .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+        .faq-answer {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding: 0 2rem 1.5rem;
+            color: var(--gray); font-size: 0.95rem; line-height: 1.7;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: var(--gradient);
+            text-align: center;
+            padding: 6rem 5%;
+            position: relative; overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(0,212,170,0.2) 0%, transparent 50%);
+        }
+
+        .cta-content { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: white; margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.85); font-size: 1.15rem;
+            margin-bottom: 2.5rem; line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark); color: rgba(255,255,255,0.6);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem; max-width: 1200px; margin: 0 auto;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-brand .logo { margin-bottom: 1rem; display: inline-block; }
+
+        .footer-brand p { line-height: 1.7; font-size: 0.95rem; }
+
+        .footer-social { display: flex; gap: 1rem; margin-top: 1.5rem; }
+
+        .footer-social a {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 1.1rem; transition: all 0.3s;
+        }
+
+        .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+        .footer-col h4 {
+            color: white; font-size: 1rem; margin-bottom: 1.2rem; font-weight: 600;
+        }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col li { margin-bottom: 0.7rem; }
+
+        .footer-col a {
+            color: rgba(255,255,255,0.6); text-decoration: none;
+            transition: color 0.3s; font-size: 0.95rem;
+        }
+
+        .footer-col a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            text-align: center; padding-top: 2rem; font-size: 0.85rem;
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: #25D366; color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            transition: all 0.3s; animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37,211,102,0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            opacity: 0; transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(255,255,255,0.98); flex-direction: column;
+                align-items: center; justify-content: center; gap: 2rem;
+            }
+
+            nav.scrolled .nav-links a { color: var(--dark); }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: flex; z-index: 1001; }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                padding: 7rem 5% 3rem;
+                text-align: center;
+            }
+
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { display: none; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .logos-row { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a href="#" class="logo">Nexus<span>Solutions</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-btn">Get Started</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Scale Your Business With <em>Smart Solutions</em></h1>
+            <p>We help businesses grow faster with data-driven strategies, cutting-edge technology, and dedicated support that delivers real results.</p>
+            <div class="hero-buttons">
+                <a href="#pricing" class="btn btn-primary">Start Free Trial →</a>
+                <a href="#how" class="btn btn-outline">See How It Works</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+                <h3>📊 Growth Dashboard</h3>
+                <div class="stat-row">
+                    <span class="stat-label">Revenue Growth</span>
+                    <span class="stat-value">+247%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">New Clients</span>
+                    <span class="stat-value">+183%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Efficiency</span>
+                    <span class="stat-value">+92%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">ROI</span>
+                    <span class="stat-value">5.2x</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUSTED BY -->
+<div class="logos-section">
+    <p class="logos-label">Trusted by 500+ companies worldwide</p>
+    <div class="logos-row">
+        <span class="logo-item">TechCorp</span>
+        <span class="logo-item">InnovateLab</span>
+        <span class="logo-item">GrowthCo</span>
+        <span class="logo-item">ScaleUp</span>
+        <span class="logo-item">NextGen</span>
+    </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+    <div class="section-header">
+        <span class="section-tag">Why Choose Us</span>
+        <h2 class="section-title">Everything You Need to Succeed</h2>
+        <p class="section-subtitle">Powerful features designed to accelerate your business growth and streamline your operations</p>
+    </div>
+    <div class="benefits-grid">
+        <div class="benefit-card fade-in">
+            <div class="benefit-icon">⚡</div>
+            <h3>Lightning Fast Setup</h3>
+            <p>Get up and running in minutes, not weeks. Our streamlined onboarding gets you started immediately.</p>
+        </div>
+        <div class="benefit-card fade-in">
+            <div class="benefit-icon">📈</div>
+            <h3>Data-Driven Insights</h3>
+            <p>Make smarter decisions with real-time analytics and actionable insights tailored to your business.</p>
+        </div>
+        <div class="benefit-card fade-in">
+            <div class="benefit-icon">🔒</div>
+            <h3>Enterprise Security</h3>
+            <p>Your data is protected with bank-level encryption and industry-leading security protocols.</p>
+        </div>
+        <div class="benefit-card fade-in">
+            <div class="benefit-icon">🤝</div>
+            <h3>Dedicated Support</h3>
+            <p>Our expert team is available 24/7 to help you succeed. No bots, no wait times, just real help.</p>
+        </div>
+        <div class="benefit-card fade-in">
+            <div class="benefit-icon">🔗</div>
+            <h3>Seamless Integrations</h3>
+            <p>Connect with 200+ tools you already use. From Slack to Salesforce, we integrate with everything.</p>
+        </div>
+        <div class="benefit-card fade-in">
+            <div class="benefit-icon">💰</div>
+            <h3>Proven ROI</h3>
+            <p>Our clients see an average 5x return on investment within the first 6 months of using our platform.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+    <div class="section-header">
+        <span class="section-tag" style="color: var(--accent);">Simple Process</span>
+        <h2 class="section-title" style="color: white;">How It Works</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.6);">Three simple steps to transform your business</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step-card fade-in">
+            <div class="step-number">01</div>
+            <h3>Book a Free Call</h3>
+            <p>Tell us about your business goals and challenges. We'll create a custom plan just for you.</p>
+        </div>
+        <div class="step-card fade-in">
+            <div class="step-number">02</div>
+            <h3>We Build & Launch</h3>
+            <p>Our team handles everything — strategy, implementation, and launch. You focus on your business.</p>
+        </div>
+        <div class="step-card fade-in">
+            <div class="step-number">03</div>
+            <h3>Watch It Grow</h3>
+            <p>Track your progress in real-time and watch your metrics soar as we optimize continuously.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+    <div class="section-header">
+        <span class="section-tag">Pricing</span>
+        <h2 class="section-title">Plans That Scale With You</h2>
+        <p class="section-subtitle">No hidden fees. Cancel anytime. Start free and upgrade when you're ready.</p>
+    </div>
+    <div class="pricing-grid">
+        <div class="price-card fade-in">
+            <p class="price-name">Starter</p>
+            <p class="price-amount">$29<small>/mo</small></p>
+            <p class="price-desc">Perfect for small businesses getting started</p>
+            <ul class="price-features">
+                <li>Up to 1,000 contacts</li>
+                <li>Basic analytics dashboard</li>
+                <li>Email support</li>
+                <li>5 integrations</li>
+                <li>Monthly reports</li>
+            </ul>
+            <a href="#contact" class="btn btn-purple">Get Started</a>
+        </div>
+
+        <div class="price-card featured fade-in">
+            <span class="price-badge">Most Popular</span>
+            <p class="price-name">Professional</p>
+            <p class="price-amount">$79<small>/mo</small></p>
+            <p class="price-desc">Best for growing businesses that need more power</p>
+            <ul class="price-features">
+                <li>Up to 10,000 contacts</li>
+                <li>Advanced analytics & AI insights</li>
+                <li>Priority 24/7 support</li>
+                <li>Unlimited integrations</li>
+                <li>Weekly reports & strategy calls</li>
+                <li>Custom automation workflows</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+        </div>
+
+        <div class="price-card fade-in">
+            <p class="price-name">Enterprise</p>
+            <p class="price-amount">$199<small>/mo</small></p>
+            <p class="price-desc">For large teams that need full customization</p>
+            <ul class="price-features">
+                <li>Unlimited contacts</li>
+                <li>White-label solution</li>
+                <li>Dedicated account manager</li>
+                <li>Custom API access</li>
+                <li>SLA guarantee</li>
+                <li>On-premise deployment option</li>
+            </ul>
+            <a href="#contact" class="btn btn-purple">Contact Sales</a>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+    <div class="section-header">
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-title">Loved by Businesses Everywhere</h2>
+        <p class="section-subtitle">Don't just take our word for it — hear from some of our amazing clients</p>
+    </div>
+    <div class="testimonial-grid">
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>"Nexus completely transformed our marketing. We saw a 300% increase in qualified leads within the first quarter. The ROI speaks for itself."</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">J</div>
+                <div>
+                    <div class="testimonial-name">James Wilson</div>
+                    <div class="testimonial-role">CEO, TechStart Inc.</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>"The best investment we've made this year. Their team understood our vision from day one and delivered beyond our expectations every time."</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">S</div>
+                <div>
+                    <div class="testimonial-name">Sarah Chen</div>
+                    <div class="testimonial-role">Founder, Bloom Digital</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>"Switching to Nexus was the easiest decision we made. Setup took less than a day, and the support team is incredibly responsive and helpful."</blockquote>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">M</div>
+                <div>
+                    <div class="testimonial-name">Marcus Rivera</div>
+                    <div class="testimonial-role">CTO, DataFlow Systems</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Got questions? We've got answers. If you don't find what you're looking for, reach out to us.</p>
+    </div>
+    <div class="faq-list">
+        <div class="faq-item">
+            <button class="faq-question">
+                How long does setup take?
+                <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+                <p>Most clients are fully set up within 24 hours. Our onboarding team guides you through every step, and you can start seeing results almost immediately.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I change my plan later?
+                <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+                <p>Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle with no penalties.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Is there a free trial?
+                <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+                <p>Yes! We offer a 14-day free trial on all plans with full access to every feature. No credit card required to get started.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                What kind of support do you offer?
+                <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+                <p>All plans include email support. Professional and Enterprise plans include priority 24/7 support via chat and phone, plus dedicated account managers for Enterprise.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Do you offer custom solutions?
+                <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+                <p>Yes! Our Enterprise plan includes custom development, white-label options, and dedicated infrastructure. Contact our sales team to discuss your specific needs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contact">
+    <div class="cta-content">
+        <h2>Ready to Transform Your Business?</h2>
+        <p>Join 500+ companies already growing with Nexus. Start your free trial today — no credit card required.</p>
+        <a href="https://wa.me/5511999999999?text=Hi! I'm interested in Nexus Solutions." class="btn btn-primary" target="_blank">
+            Start Your Free Trial →
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo">Nexus<span>Solutions</span></a>
+            <p>Empowering businesses with smart, scalable solutions since 2018. Your success is our mission.</p>
+            <div class="footer-social">
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="LinkedIn">💼</a>
+                <a href="#" title="Instagram">📸</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Integrations</a></li>
+                <li><a href="#">Changelog</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Nexus Solutions. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999999999?text=Hi! I'm interested in Nexus Solutions." class="whatsapp-float" target="_blank" title="Chat with us">
+    💬
+</a>
+
+<script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
